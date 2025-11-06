@@ -28,6 +28,7 @@
         <activity android:name=".ProductDetailActivity" />
         <activity android:name=".ProfileActivity" />
         <activity android:name=".ProductListActivity" />
+        <activity android:name=".CartActivity" />
 
     </application>
 
