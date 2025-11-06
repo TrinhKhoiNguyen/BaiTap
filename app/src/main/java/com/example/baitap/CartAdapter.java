@@ -4,7 +4,6 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -75,9 +74,9 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
         ImageView imgProduct;
         TextView tvName;
         TextView tvPrice;
-        Button btnMinus;
+        TextView btnMinus;
         TextView tvQuantity;
-        Button btnPlus;
+        TextView btnPlus;
         TextView tvSubtotal;
 
         ViewHolder(@NonNull View itemView) {
@@ -92,5 +91,6 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
         }
     }
 }
+
 
 

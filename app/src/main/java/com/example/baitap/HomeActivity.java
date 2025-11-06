@@ -23,10 +23,12 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_home);
 
         ImageButton btnProfile = findViewById(R.id.btn_profile);
+        ImageButton btnCart = findViewById(R.id.btn_cart);
         RecyclerView rvCategories = findViewById(R.id.rv_categories);
         RecyclerView rvFeaturedProducts = findViewById(R.id.rv_featured_products);
 
         setupProfileButton(btnProfile);
+        setupCartButton(btnCart);
         setupCategories(rvCategories);
         setupFeaturedProducts(rvFeaturedProducts);
     }
@@ -65,6 +67,18 @@ public class HomeActivity extends AppCompatActivity {
         });
 
         popup.show();
+    }
+
+    private void setupCartButton(ImageButton btnCart) {
+        SharedPreferences authPrefs = getSharedPreferences(MainActivity.AUTH_PREFS, MODE_PRIVATE);
+        String loggedInEmail = authPrefs.getString(MainActivity.LOGGED_IN_USER_EMAIL, null);
+
+        if (loggedInEmail == null) {
+            btnCart.setVisibility(android.view.View.GONE);
+        } else {
+            btnCart.setVisibility(android.view.View.VISIBLE);
+            btnCart.setOnClickListener(v -> startActivity(new Intent(HomeActivity.this, CartActivity.class)));
+        }
     }
 
     private void setupCategories(RecyclerView rvCategories) {
