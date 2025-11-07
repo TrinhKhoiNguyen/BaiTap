@@ -12,12 +12,27 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <ImageView
-            android:id="@+id/product_detail_image"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="300dp"
-            android:scaleType="centerCrop"
-            tools:src="@tools:sample/avatars" />
+            android:layout_height="300dp">
+
+            <ImageView
+                android:id="@+id/product_detail_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                tools:src="@tools:sample/avatars" />
+
+            <ImageButton
+                android:id="@+id/btn_wishlist"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/baseline_favorite_24" />
+
+        </FrameLayout>
 
         <TextView
             android:id="@+id/product_detail_name"
@@ -35,7 +50,7 @@
             android:layout_marginTop="8dp"
             android:textColor="@color/design_default_color_primary"
             android:textSize="20sp"
-            tools:text="99.99 VND" />
+            tools:text="$99.99" />
 
         <TextView
             android:id="@+id/product_detail_description"
@@ -88,12 +103,29 @@
                 tools:text="Blue" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/btn_add_to_cart"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Thêm vào giỏ hàng" />
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_add_to_cart"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Thêm vào giỏ hàng" />
+
+            <Button
+                android:id="@+id/btn_buy_now"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Mua ngay" />
+        </LinearLayout>
 
     </LinearLayout>
 

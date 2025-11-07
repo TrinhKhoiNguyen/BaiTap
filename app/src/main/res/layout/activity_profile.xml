@@ -44,11 +44,24 @@
         android:layout_marginBottom="24dp" />
 
     <Button
+        android:id="@+id/btn_wishlist"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sản phẩm yêu thích" />
+        
+    <Button
         android:id="@+id/btnSaveChanges"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="Lưu thay đổi" />
 
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+        
     <Button
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"
