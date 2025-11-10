@@ -65,7 +65,7 @@ public class CheckoutActivity extends AppCompatActivity {
 
     private void orderSuccess() {
         Toast.makeText(this, "Đặt hàng thành công!", Toast.LENGTH_LONG).show();
-        Intent intent = new Intent(this, HomeActivity.class);
+        Intent intent = new Intent(this, HomeFragment.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
         finish();

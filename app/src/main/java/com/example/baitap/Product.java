@@ -8,23 +8,24 @@ public class Product implements Serializable {
     private String description;
     private int imageResourceId;
     private double price;
+    private double originalPrice; // New field for original price
     private String size;
     private String color;
     private String category;
 
-    // Constructor updated to include id
-    public Product(long id, String name, String description, int imageResourceId, double price, String size, String color, String category) {
+    // Constructor updated to include originalPrice
+    public Product(long id, String name, String description, int imageResourceId, double price, double originalPrice, String size, String color, String category) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.imageResourceId = imageResourceId;
         this.price = price;
+        this.originalPrice = originalPrice;
         this.size = size;
         this.color = color;
         this.category = category;
     }
 
-    // Getter for the new id field
     public long getId() {
         return id;
     }
@@ -45,6 +46,10 @@ public class Product implements Serializable {
         return price;
     }
 
+    public double getOriginalPrice() {
+        return originalPrice;
+    }
+
     public String getSize() {
         return size;
     }
@@ -57,7 +62,6 @@ public class Product implements Serializable {
         return category;
     }
 
-    // Overriding equals and hashCode to ensure products are compared by their unique ID
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

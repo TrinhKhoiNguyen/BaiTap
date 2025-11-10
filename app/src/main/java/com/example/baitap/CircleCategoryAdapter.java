@@ -1,7 +1,7 @@
 package com.example.baitap;
 
 import android.content.Context;
-import android.content.Intent;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,18 +10,23 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.imageview.ShapeableImageView;
-
 import java.util.List;
 
 public class CircleCategoryAdapter extends RecyclerView.Adapter<CircleCategoryAdapter.ViewHolder> {
 
     private Context context;
     private List<Category> categoryList;
+    private OnCategoryClickListener listener;
+    private int selectedPosition = RecyclerView.NO_POSITION;
 
-    public CircleCategoryAdapter(Context context, List<Category> categoryList) {
+    public interface OnCategoryClickListener {
+        void onCategoryClick(String category);
+    }
+
+    public CircleCategoryAdapter(Context context, List<Category> categoryList, OnCategoryClickListener listener) {
         this.context = context;
         this.categoryList = categoryList;
+        this.listener = listener;
     }
 
     @NonNull
@@ -37,10 +42,20 @@ public class CircleCategoryAdapter extends RecyclerView.Adapter<CircleCategoryAd
         holder.categoryName.setText(category.getName());
         holder.categoryImage.setImageResource(category.getImageResourceId());
 
+        if (selectedPosition == position) {
+            holder.itemView.setBackgroundColor(Color.LTGRAY);
+        } else {
+            holder.itemView.setBackgroundColor(Color.TRANSPARENT);
+        }
+
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, ProductListActivity.class);
-            intent.putExtra("CATEGORY_NAME", category.getName());
-            context.startActivity(intent);
+            if (listener != null) {
+                listener.onCategoryClick(category.getName());
+                int previousPosition = selectedPosition;
+                selectedPosition = holder.getAdapterPosition();
+                notifyItemChanged(previousPosition);
+                notifyItemChanged(selectedPosition);
+            }
         });
     }
 
@@ -50,7 +65,7 @@ public class CircleCategoryAdapter extends RecyclerView.Adapter<CircleCategoryAd
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        ShapeableImageView categoryImage;
+        ImageView categoryImage;
         TextView categoryName;
 
         public ViewHolder(@NonNull View itemView) {

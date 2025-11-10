@@ -77,7 +77,7 @@ public class ProfileActivity extends AppCompatActivity {
         SharedPreferences authPrefs = getSharedPreferences(MainActivity.AUTH_PREFS, MODE_PRIVATE);
         authPrefs.edit().remove(MainActivity.LOGGED_IN_USER_EMAIL).apply();
 
-        Intent intent = new Intent(this, HomeActivity.class);
+        Intent intent = new Intent(this, HomeFragment.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();

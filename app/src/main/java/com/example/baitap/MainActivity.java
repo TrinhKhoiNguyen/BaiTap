@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
                 authPrefs.edit().putString(LOGGED_IN_USER_EMAIL, email).apply();
 
                 Toast.makeText(this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
-                
+
                 // Go back to HomeActivity
                 Intent intent = new Intent(this, HomeActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
