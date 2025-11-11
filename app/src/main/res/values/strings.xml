@@ -1,3 +1,36 @@
 <resources>
     <string name="app_name">BaiTap</string>
+    <string name="open_nav">Open navigation drawer</string>
+    <string name="close_nav">Close navigation drawer</string>
+    
+    <!-- Product Strings -->
+    <string name="product_image">Product Image</string>
+    <string name="search_products">Search products…</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="buy_now">Buy Now</string>
+    <string name="size_guide">Hướng dẫn chọn size</string>
+    
+    <!-- Navigation -->
+    <string name="home">Home</string>
+    <string name="categories">Categories</string>
+    <string name="wishlist">Wishlist</string>
+    <string name="cart">Cart</string>
+    <string name="profile">Profile</string>
+    
+    <!-- Size Info -->
+    <string name="size_s_weight">Cân Nặng: 53-60kg</string>
+    <string name="size_s_dimensions">Ngang Vai: 58.5cm  Rộng Ngực: 112cm</string>
+    <string name="size_s_details">Dài Áo: 70cm  Chiều cao:</string>
+    
+    <string name="size_m_weight">Cân Nặng: 60-68kg</string>
+    <string name="size_m_dimensions">Ngang Vai: 60cm  Rộng Ngực: 116cm</string>
+    <string name="size_m_details">Dài Áo: 72cm  Chiều cao:</string>
+    
+    <string name="size_l_weight">Cân Nặng: 68-75kg</string>
+    <string name="size_l_dimensions">Ngang Vai: 62cm  Rộng Ngực: 120cm</string>
+    <string name="size_l_details">Dài Áo: 74cm  Chiều cao:</string>
+    
+    <string name="size_xl_weight">Cân Nặng: 75-85kg</string>
+    <string name="size_xl_dimensions">Ngang Vai: 64cm  Rộng Ngực: 124cm</string>
+    <string name="size_xl_details">Dài Áo: 76cm  Chiều cao:</string>
 </resources>

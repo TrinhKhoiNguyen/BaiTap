@@ -24,12 +24,19 @@ public class ProfileActivity extends AppCompatActivity {
         etProfilePhone = findViewById(R.id.etProfilePhone);
         Button btnSaveChanges = findViewById(R.id.btnSaveChanges);
         Button btnLogout = findViewById(R.id.btnLogout);
+        Button btnWishlist = findViewById(R.id.btn_wishlist); // Restored this button
 
         userEmail = getIntent().getStringExtra("USER_EMAIL");
 
         if (userEmail != null && !userEmail.isEmpty()) {
             loadUserData();
         }
+
+        // Restored the listener
+        btnWishlist.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, WishlistActivity.class);
+            startActivity(intent);
+        });
 
         btnSaveChanges.setOnClickListener(v -> {
             saveUserData();
@@ -67,12 +74,10 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void logout() {
-        // Clear logged-in state
         SharedPreferences authPrefs = getSharedPreferences(MainActivity.AUTH_PREFS, MODE_PRIVATE);
         authPrefs.edit().remove(MainActivity.LOGGED_IN_USER_EMAIL).apply();
 
-        // Go back to home screen
-        Intent intent = new Intent(this, HomeActivity.class);
+        Intent intent = new Intent(this, HomeFragment.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();

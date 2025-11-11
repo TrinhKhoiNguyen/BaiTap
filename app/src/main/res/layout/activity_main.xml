@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="30dp"
             android:background="@drawable/edittext_bg"
-            android:drawableStart="@drawable/outline_assured_workload_24"
+            android:drawableStart="@drawable/baseline_lock_24"
             android:drawablePadding="12dp"
             android:hint="Mật khẩu"
             android:inputType="textPassword"
